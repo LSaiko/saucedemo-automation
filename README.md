@@ -1,6 +1,8 @@
 # saucedemo-automation
 
 [![CI](https://github.com/LSaiko/saucedemo-automation/actions/workflows/ci.yml/badge.svg)](https://github.com/LSaiko/saucedemo-automation/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/github/license/LSaiko/saucedemo-automation)](LICENSE)
+![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue)
 
 Selenium + pytest UI suite for [saucedemo.com](https://www.saucedemo.com): Page Objects, headless Chrome, pytest-html with screenshot-on-failure, pixel-diff visual regression. **37 tests: 32 pass, 5 xfail (known site bugs)**; cases in [docs/test-cases.md](docs/test-cases.md), latest results in [docs/test-results.md](docs/test-results.md).
 
@@ -127,3 +129,10 @@ Why per-OS baselines:
 - Python version doesn't affect rendering: the five Linux jobs (3.11–3.15) produce byte-identical captures apart from a few hundred sub-tolerance anti-aliasing pixels, and all share `linux/`
 - A runner-image or Chrome major bump can shift rendering enough to fail; that's what the weekly scheduled run catches. Regenerate with the `update_baselines` dispatch
 - The saucedemo footer shows the current year, so baselines drift by a handful of pixels every January. Well under the threshold; regenerate if it ever tips over
+
+## Documentation
+
+- [overview_architecture.md](overview_architecture.md): high / medium / low level overview (purpose and CI flow, module map and data flow, file-level notes)
+- [CLAUDE.md](CLAUDE.md): commands, layout and conventions for AI assistants and new contributors
+- [Changelog.md](Changelog.md): notable changes
+- [docs/test-cases.md](docs/test-cases.md), [docs/test-results.md](docs/test-results.md), [docs/flaky-policy.md](docs/flaky-policy.md)
